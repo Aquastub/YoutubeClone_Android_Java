@@ -3,6 +3,9 @@ package devkng.com.blogbite.addons;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import devkng.com.blogbite.video.AddonManifest;
+import devkng.com.blogbite.video.AddonManifestParser;
+
 import org.json.JSONException;
 
 import java.io.ByteArrayOutputStream;
@@ -13,10 +16,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Reads metadata-only addon manifests from assets/addons and persists enabled state.
- * Provider adapters must be registered by app code; manifests cannot install or run code.
- */
+/** Loads metadata-only addon manifests. It never installs or executes addon code. */
 public final class AddonRegistry {
     private static final String PREFS = "video_addons";
     private static final String PREFIX = "enabled:";
@@ -35,11 +35,10 @@ public final class AddonRegistry {
         if (files == null) return Collections.emptyList();
 
         for (String file : files) {
-            if (!file.toLowerCase().endsWith(".json")) continue;
+            if (!file.toLowerCase(java.util.Locale.ROOT).endsWith(".json")) continue;
             try (InputStream input = appContext.getAssets().open("addons/" + file)) {
-                String json = readFully(input);
                 try {
-                    AddonManifest manifest = AddonManifest.fromJson(json);
+                    AddonManifest manifest = AddonManifestParser.parse(readFully(input));
                     manifests.add(manifest);
                 } catch (JSONException ignored) {
                     // Invalid manifests are skipped rather than partially trusted.
