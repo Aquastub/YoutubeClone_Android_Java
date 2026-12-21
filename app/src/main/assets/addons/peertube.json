@@ -1,0 +1,10 @@
+{
+  "id": "org.peertube.community",
+  "name": "PeerTube",
+  "version": "1.0.0",
+  "description": "Connects the app to a configured PeerTube instance through a reviewed provider adapter.",
+  "provider": "org.peertube",
+  "capabilities": ["search", "homeFeed", "channelBrowsing", "collections", "inAppPlayback"],
+  "homepage": "https://joinpeertube.org/",
+  "privacyPolicy": "https://joinpeertube.org/"
+}
